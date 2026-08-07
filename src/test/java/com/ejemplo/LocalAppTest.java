@@ -31,11 +31,9 @@ public class LocalAppTest {
 
     @Test
     public void testFormularioLocal() {
-        // 1. Obtener la ruta absoluta del archivo local dentro de src/main/resources/
-        File htmlFile = new File("src/main/resources/index.html");
         
-        // 2. Pasar la ruta absoluta al driver de Selenium
-        driver.get(htmlFile.getAbsolutePath());
+        File htmlFile = new File("src/main/resources/index.html");
+        driver.get(htmlFile.toURI().toString());
 
         // 3. Interactuar con los elementos del HTML
         WebElement inputUser = driver.findElement(By.id("username"));
